@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenderWatch India — Government Tender Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0d1117;
+    --paper:     #f5f0e8;
+    --cream:     #ede8db;
+    --accent:    #c8392b;
+    --accent2:   #1a5276;
+    --gold:      #b8860b;
+    --muted:     #6b6560;
+    --border:    #d4cfc5;
+    --card-bg:   #faf8f4;
+    --shadow:    0 2px 12px rgba(13,17,23,0.08);
+    --shadow-lg: 0 8px 32px rgba(13,17,23,0.12);
+    --r:         4px;
+    --ff-head:   'Playfair Display', Georgia, serif;
+    --ff-body:   'DM Sans', sans-serif;
+    --ff-mono:   'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2rem;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .masthead-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    gap: 1rem;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: 2px; }
+
+  .brand-name {
+    font-family: var(--ff-head);
+    font-size: 1.9rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    color: var(--paper);
+  }
+
+  .brand-name span { color: var(--accent); }
+
+  .brand-sub {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead-stats {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: var(--ff-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 2rem;
+    background: #2a2f36;
+  }
+
+  /* ── DATELINE STRIP ── */
+  .dateline {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px;
+  }
+
+  /* ── SEARCH PANEL ── */
+  .search-panel {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+  }
+
+  .search-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--muted);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-family: var(--ff-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    border-radius: var(--r);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus, select:focus {
+    border-color: var(--accent2);
+  }
+
+  select { padding-left: 1rem; cursor: pointer; }
+
+  .btn-search {
+    padding: 0.75rem 2rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--r);
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .btn-search:hover { background: #a93226; }
+  .btn-search:active { transform: scale(0.98); }
+
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .quick-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .pill {
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid var(--border);
+    background: white;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--ff-body);
+  }
+
+  .pill:hover, .pill.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff5f4;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* ── RESULTS HEADER ── */
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .results-title {
+    font-family: var(--ff-head);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .results-count {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TENDER CARD ── */
+  .tender-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .tender-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent2);
+    border-radius: var(--r) 0 0 var(--r);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tender-card:hover {
+    box-shadow: var(--shadow);
+    border-color: #b8b3a8;
+  }
+
+  .tender-card:hover::before { opacity: 1; }
+
+  .tender-left { min-width: 0; }
+
+  .tender-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .portal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .tender-title {
+    font-family: var(--ff-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tender-org {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .tender-org::before {
+    content: '🏛';
+    font-size: 0.75rem;
+  }
+
+  .tender-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .meta-key {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .meta-val {
+    font-family: var(--ff-mono);
+    font-size: 0.78rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .meta-val.closing { color: var(--accent); font-weight: 600; }
+  .meta-val.value   { color: var(--gold); }
+
+  /* ── RIGHT SIDE OF CARD ── */
+  .tender-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 130px;
+  }
+
+  .days-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--r);
+    padding: 0.5rem 0.75rem;
+    min-width: 70px;
+    text-align: center;
+  }
+
+  .days-num {
+    font-family: var(--ff-head);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .days-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .days-badge.urgent { background: var(--accent); }
+  .days-badge.urgent .days-label { color: rgba(255,255,255,0.7); }
+  .days-badge.expired { background: #888; }
+
+  .btn-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r);
+    font-family: var(--ff-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-view:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── LOADING / EMPTY ── */
+  .skeleton {
+    background: linear-gradient(90deg, #ede8db 25%, #e4dfd3 50%, #ede8db 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--r);
+    height: 140px;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+
+  .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .empty-title {
+    font-family: var(--ff-head);
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── PAGINATION ── */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 0;
+  }
+
+  .page-btn {
+    padding: 0.5rem 0.85rem;
+    border: 1.5px solid var(--border);
+    background: white;
+    border-radius: var(--r);
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+
+  .page-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .page-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .page-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* ── ERROR BANNER ── */
+  .error-banner {
+    background: #fff5f4;
+    border: 1px solid #f1948a;
+    border-radius: var(--r);
+    padding: 1rem 1.5rem;
+    color: var(--accent);
+    font-size: 0.875rem;
+    display: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--muted);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-top: 3rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  footer span { color: var(--paper); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .masthead-stats { display: none; }
+    .search-row { grid-template-columns: 1fr; }
+    .tender-card { grid-template-columns: 1fr; }
+    .tender-right { flex-direction: row; align-items: center; min-width: auto; }
+    .layout { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-name">Tender<span>Watch</span></div>
+      <div class="brand-sub">India Government Procurement Intelligence</div>
+    </div>
+    <div class="masthead-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="stat-total">—</div>
+        <div class="stat-label">Active Tenders</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-portals">16</div>
+        <div class="stat-label">Portals Covered</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-updated">—</div>
+        <div class="stat-label">Last Updated</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="dateline" id="dateline"></div>
+
+<!-- SEARCH -->
+<section class="search-panel">
+  <div class="search-inner">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="q" placeholder="Search tenders — e.g. civil construction Delhi, road repair, IT services...">
+      </div>
+      <button class="btn-search" onclick="search(1)">Search</button>
+    </div>
+
+    <div class="filter-row">
+      <div>
+        <div class="filter-label">Organisation</div>
+        <div class="search-box">
+          <span class="search-icon" style="font-size:0.85rem">🏛</span>
+          <input type="text" id="org" placeholder="e.g. DDA, NTPC, Railways...">
+        </div>
+      </div>
+      <div>
+        <div class="filter-label">Source Portal</div>
+        <select id="portal">
+          <option value="">All Portals</option>
+        </select>
+      </div>
+      <div>
+        <div class="filter-label">Quick Filters</div>
+        <div class="quick-filters">
+          <button class="pill" onclick="setWeekFilter(this)">Closing This Week</button>
+          <button class="pill" onclick="clearAll()">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="layout">
+  <div class="error-banner" id="error-banner">
+    ⚠️ Could not connect to the API. Please try again.
+  </div>
+
+  <div class="results-header">
+    <div class="results-title" id="results-title">Latest Tenders</div>
+    <div class="results-count" id="results-count">Loading...</div>
+  </div>
+
+  <div id="results-list"></div>
+  <div id="pagination" class="pagination"></div>
+</main>
+
+<footer>
+  <span>TenderWatch India</span> · Data sourced from official government procurement portals ·
+  Updated daily · Not affiliated with any government body
+</footer>
+
+<script>
+// ── CONFIG ── Replace this with your actual Render URL after deploying
+const API = 'https://tenderwatch-api.onrender.com';
+
+let currentPage = 1;
+let closingThisWeek = false;
+
+// ── DATELINE ──
+document.getElementById('dateline').textContent =
+  new Date().toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'}).toUpperCase();
+
+// ── LOAD STATS ──
+async function loadStats() {
+  try {
+    const r = await fetch(`${API}/stats`);
+    const d = await r.json();
+    document.getElementById('stat-total').textContent = d.total_tenders.toLocaleString('en-IN');
+    document.getElementById('stat-portals').textContent = d.portals_covered;
+    const dt = new Date(d.last_updated);
+    document.getElementById('stat-updated').textContent =
+      dt.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+  } catch(e) { console.error('Stats load failed', e); }
+}
+
+// ── LOAD PORTALS FOR FILTER ──
+async function loadPortals() {
+  try {
+    const r = await fetch(`${API}/portals`);
+    const portals = await r.json();
+    const sel = document.getElementById('portal');
+    portals.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.source_portal;
+      opt.textContent = `${p.source_portal} (${p.count.toLocaleString('en-IN')})`;
+      sel.appendChild(opt);
+    });
+  } catch(e) { console.error('Portals load failed', e); }
+}
+
+// ── SEARCH ──
+async function search(page = 1) {
+  currentPage = page;
+  const q    = document.getElementById('q').value.trim();
+  const org  = document.getElementById('org').value.trim();
+  const port = document.getElementById('portal').value;
+
+  const params = new URLSearchParams({ page, limit: 20 });
+  if (q)    params.set('q', q);
+  if (org)  params.set('organisation', org);
+  if (port) params.set('portal', port);
+  if (closingThisWeek) params.set('closing_this_week', 'true');
+
+  // Show skeletons
+  const list = document.getElementById('results-list');
+  list.innerHTML = Array(5).fill('<div class="skeleton"></div>').join('');
+  document.getElementById('results-count').textContent = 'Searching...';
+  document.getElementById('error-banner').style.display = 'none';
+
+  try {
+    const r = await fetch(`${API}/tenders?${params}`);
+    if (!r.ok) throw new Error('API error');
+    const data = await r.json();
+    renderResults(data);
+  } catch(e) {
+    list.innerHTML = '';
+    document.getElementById('error-banner').style.display = 'block';
+    document.getElementById('results-count').textContent = '';
+  }
+}
+
+// ── RENDER ──
+function renderResults(data) {
+  const list = document.getElementById('results-list');
+  document.getElementById('results-count').textContent =
+    `${data.total.toLocaleString('en-IN')} tenders found · Page ${data.page} of ${data.pages}`;
+  document.getElementById('results-title').textContent =
+    data.total > 0 ? 'Search Results' : 'No Results';
+
+  if (!data.results.length) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">No tenders found</div>
+        <p>Try different keywords or remove some filters.</p>
+      </div>`;
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  list.innerHTML = data.results.map(t => tenderCard(t)).join('');
+  renderPagination(data.page, data.pages);
+}
+
+function tenderCard(t) {
+  const days = daysUntil(t.closing_date);
+  const badgeClass = days === null ? '' : days <= 3 ? 'urgent' : days < 0 ? 'expired' : '';
+  const badgeNum  = days === null ? '?' : Math.abs(days);
+  const badgeText = days === null ? 'days left' : days < 0 ? 'expired' : 'days left';
+
+  const val = t.tender_value && t.tender_value !== 'NA' && t.tender_value !== '0.00'
+    ? `₹${t.tender_value}` : '—';
+
+  // Clean up title — remove brackets/ref numbers
+  const titleClean = (t.title || '').replace(/\[.*?\]/g, '').trim() || t.title || '—';
+
+  return `
+  <div class="tender-card">
+    <div class="tender-left">
+      <div class="tender-portal">
+        <span class="portal-dot"></span>
+        ${escHtml(t.source_portal)}
+      </div>
+      <div class="tender-title" title="${escHtml(t.title || '')}">${escHtml(titleClean)}</div>
+      <div class="tender-org">${escHtml(t.organisation || '—')}</div>
+      <div class="tender-meta">
+        <div class="meta-item">
+          <div class="meta-key">Published</div>
+          <div class="meta-val">${escHtml(t.published_date || '—')}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-key">Closing</div>
+          <div class="meta-val closing">${escHtml(t.closing_date || '—')}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-key">Opening</div>
+          <div class="meta-val">${escHtml(t.opening_date || '—')}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-key">Value</div>
+          <div class="meta-val value">${escHtml(val)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="tender-right">
+      <div class="days-badge ${badgeClass}">
+        <div class="days-num">${badgeNum}</div>
+        <div class="days-label">${badgeText}</div>
+      </div>
+      ${t.detail_url ? `<a class="btn-view" href="${escHtml(t.detail_url)}" target="_blank" rel="noopener">View ↗</a>` : ''}
+    </div>
+  </div>`;
+}
+
+function daysUntil(dateStr) {
+  if (!dateStr || dateStr === 'NA') return null;
+  // Parse "14-May-2026 03:00 PM"
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d)) return null;
+    const diff = Math.round((d - Date.now()) / 86400000);
+    return diff;
+  } catch { return null; }
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+// ── PAGINATION ──
+function renderPagination(page, pages) {
+  if (pages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+  const pag = document.getElementById('pagination');
+  let html = `<button class="page-btn" onclick="search(${page-1})" ${page===1?'disabled':''}>← Prev</button>`;
+
+  const start = Math.max(1, page - 2);
+  const end   = Math.min(pages, page + 2);
+  if (start > 1) html += `<button class="page-btn" onclick="search(1)">1</button>${start>2?'<span>…</span>':''}`;
+  for (let i = start; i <= end; i++) {
+    html += `<button class="page-btn${i===page?' active':''}" onclick="search(${i})">${i}</button>`;
+  }
+  if (end < pages) html += `${end<pages-1?'<span>…</span>':''}<button class="page-btn" onclick="search(${pages})">${pages}</button>`;
+  html += `<button class="page-btn" onclick="search(${page+1})" ${page===pages?'disabled':''}>Next →</button>`;
+  pag.innerHTML = html;
+}
+
+// ── QUICK FILTERS ──
+function setWeekFilter(btn) {
+  closingThisWeek = !closingThisWeek;
+  btn.classList.toggle('active', closingThisWeek);
+  search(1);
+}
+
+function clearAll() {
+  document.getElementById('q').value = '';
+  document.getElementById('org').value = '';
+  document.getElementById('portal').value = '';
+  closingThisWeek = false;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  search(1);
+}
+
+// ── KEYBOARD ──
+document.getElementById('q').addEventListener('keydown', e => { if(e.key==='Enter') search(1); });
+document.getElementById('org').addEventListener('keydown', e => { if(e.key==='Enter') search(1); });
+
+// ── INIT ──
+loadStats();
+loadPortals();
+search(1);
+</script>
+</body>
+</html>
