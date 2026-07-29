@@ -1,3 +1,4 @@
+cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,537 +8,163 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* ── RESET & BASE ── */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --ink:       #0d1117;
-    --paper:     #f5f0e8;
-    --cream:     #ede8db;
-    --accent:    #c8392b;
-    --accent2:   #1a5276;
-    --gold:      #b8860b;
-    --muted:     #6b6560;
-    --border:    #d4cfc5;
-    --card-bg:   #faf8f4;
-    --shadow:    0 2px 12px rgba(13,17,23,0.08);
+    --ink: #0d1117; --paper: #f5f0e8; --cream: #ede8db;
+    --accent: #c8392b; --accent2: #1a5276; --gold: #b8860b;
+    --muted: #6b6560; --border: #d4cfc5; --card-bg: #faf8f4;
+    --shadow: 0 2px 12px rgba(13,17,23,0.08);
     --shadow-lg: 0 8px 32px rgba(13,17,23,0.12);
-    --r:         4px;
-    --ff-head:   'Playfair Display', Georgia, serif;
-    --ff-body:   'DM Sans', sans-serif;
-    --ff-mono:   'DM Mono', monospace;
+    --r: 4px;
+    --ff-head: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
   }
-
   html { scroll-behavior: smooth; }
+  body { font-family: var(--ff-body); background: var(--paper); color: var(--ink); min-height: 100vh; font-size: 15px; line-height: 1.6; }
 
-  body {
-    font-family: var(--ff-body);
-    background: var(--paper);
-    color: var(--ink);
-    min-height: 100vh;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  /* ── MASTHEAD ── */
-  .masthead {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0 2rem;
-    border-bottom: 3px solid var(--accent);
-  }
-
-  .masthead-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 0;
-    gap: 1rem;
-  }
-
+  /* MASTHEAD */
+  .masthead { background: var(--ink); color: var(--paper); padding: 0 2rem; border-bottom: 3px solid var(--accent); }
+  .masthead-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; gap: 1rem; }
   .brand { display: flex; flex-direction: column; gap: 2px; }
-
-  .brand-name {
-    font-family: var(--ff-head);
-    font-size: 1.9rem;
-    font-weight: 900;
-    letter-spacing: -0.5px;
-    line-height: 1;
-    color: var(--paper);
-  }
-
+  .brand-name { font-family: var(--ff-head); font-size: 1.9rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1; color: var(--paper); }
   .brand-name span { color: var(--accent); }
-
-  .brand-sub {
-    font-family: var(--ff-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .masthead-stats {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-  }
-
+  .brand-sub { font-family: var(--ff-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .masthead-stats { display: flex; gap: 2rem; align-items: center; }
   .stat-item { text-align: center; }
+  .stat-num { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 700; color: var(--paper); line-height: 1; }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .stat-divider { width: 1px; height: 2rem; background: #2a2f36; }
 
-  .stat-num {
-    font-family: var(--ff-head);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--paper);
-    line-height: 1;
-  }
+  /* DATELINE */
+  .dateline { background: var(--accent); color: white; text-align: center; font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px; }
 
-  .stat-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .stat-divider {
-    width: 1px;
-    height: 2rem;
-    background: #2a2f36;
-  }
-
-  /* ── DATELINE STRIP ── */
-  .dateline {
-    background: var(--accent);
-    color: white;
-    text-align: center;
-    font-family: var(--ff-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 5px;
-  }
-
-  /* ── SEARCH PANEL ── */
-  .search-panel {
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-  }
-
-  .search-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .search-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.75rem;
-  }
-
-  .search-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 1rem;
-    color: var(--muted);
-    font-size: 1rem;
-    pointer-events: none;
-  }
-
-  input[type="text"], select {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.75rem;
-    border: 1.5px solid var(--border);
-    background: white;
-    font-family: var(--ff-body);
-    font-size: 0.95rem;
-    color: var(--ink);
-    border-radius: var(--r);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  input[type="text"]:focus, select:focus {
-    border-color: var(--accent2);
-  }
-
+  /* SEARCH PANEL */
+  .search-panel { background: var(--cream); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+  .search-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .search-row { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; }
+  .search-box { position: relative; display: flex; align-items: center; }
+  .search-icon { position: absolute; left: 1rem; color: var(--muted); font-size: 1rem; pointer-events: none; }
+  input[type="text"], select { width: 100%; padding: 0.75rem 1rem 0.75rem 2.75rem; border: 1.5px solid var(--border); background: white; font-family: var(--ff-body); font-size: 0.95rem; color: var(--ink); border-radius: var(--r); outline: none; transition: border-color 0.2s; }
+  input[type="text"]:focus, select:focus { border-color: var(--accent2); }
   select { padding-left: 1rem; cursor: pointer; }
-
-  .btn-search {
-    padding: 0.75rem 2rem;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: var(--r);
-    font-family: var(--ff-body);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    white-space: nowrap;
-  }
-
+  .btn-search { padding: 0.75rem 2rem; background: var(--accent); color: white; border: none; border-radius: var(--r); font-family: var(--ff-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
   .btn-search:hover { background: #a93226; }
   .btn-search:active { transform: scale(0.98); }
+  .filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; align-items: end; }
+  .filter-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  .quick-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pill { padding: 0.35rem 0.9rem; border: 1.5px solid var(--border); background: white; border-radius: 999px; font-size: 0.8rem; color: var(--muted); cursor: pointer; transition: all 0.2s; font-family: var(--ff-body); }
+  .pill:hover, .pill.active { border-color: var(--accent); color: var(--accent); background: #fff5f4; }
 
-  .filter-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.75rem;
-    align-items: center;
-  }
+  /* DROPDOWN FILTER (Location + Category) */
+  .filter-dropdown { position: relative; }
+  .filter-btn { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); background: white; border-radius: var(--r); font-family: var(--ff-body); font-size: 0.95rem; color: var(--ink); cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; transition: border-color 0.2s; }
+  .filter-btn:hover, .filter-btn.open { border-color: var(--accent2); }
+  .filter-btn .arrow { font-size: 0.7rem; transition: transform 0.2s; }
+  .filter-btn.open .arrow { transform: rotate(180deg); }
+  .dropdown-panel { display: none; position: absolute; top: calc(100% + 4px); left: 0; width: 340px; background: white; border: 1.5px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow-lg); z-index: 1000; max-height: 400px; overflow: hidden; flex-direction: column; }
+  .dropdown-panel.open { display: flex; }
+  .dropdown-search { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+  .dropdown-search input { width: 100%; padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: var(--r); font-size: 0.85rem; outline: none; padding-left: 0.7rem; }
+  .dropdown-list { overflow-y: auto; flex: 1; padding: 0.4rem 0; }
+  .dropdown-group-label { padding: 0.5rem 0.8rem 0.2rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .dropdown-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem; cursor: pointer; font-size: 0.88rem; transition: background 0.15s; }
+  .dropdown-item:hover { background: var(--cream); }
+  .dropdown-item input[type="checkbox"] { width: 14px; height: 14px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0; }
+  .dropdown-item label { cursor: pointer; flex: 1; color: var(--ink); }
+  .dropdown-item .item-count { font-size: 0.75rem; color: var(--muted); font-family: var(--ff-mono); }
+  .dropdown-footer { padding: 0.5rem 0.8rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .dropdown-footer .selected-count { font-size: 0.8rem; color: var(--muted); }
+  .dropdown-footer button { font-size: 0.8rem; color: var(--accent); background: none; border: none; cursor: pointer; padding: 0; }
 
-  .filter-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 4px;
-    font-weight: 500;
-  }
+  /* DATE FILTER */
+  .date-range { display: flex; gap: 0.4rem; align-items: center; }
+  .date-range input[type="date"] { padding: 0.75rem 0.6rem; font-size: 0.85rem; padding-left: 0.6rem; flex: 1; }
+  .date-range span { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 
-  .quick-filters {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    align-items: flex-end;
-  }
+  /* LAYOUT */
+  .layout { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; gap: 1.5rem; }
+  .results-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 2px solid var(--ink); }
+  .results-title { font-family: var(--ff-head); font-size: 1.3rem; font-weight: 700; }
+  .results-count { font-family: var(--ff-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
 
-  .pill {
-    padding: 0.35rem 0.9rem;
-    border: 1.5px solid var(--border);
-    background: white;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: var(--ff-body);
-  }
+  /* TENDER CARD */
+  .tender-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; transition: box-shadow 0.2s, border-color 0.2s; position: relative; }
+  .tender-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--border); border-radius: var(--r) 0 0 var(--r); transition: background 0.2s; }
+  .tender-card:hover { box-shadow: var(--shadow); border-color: #c4bfb5; }
+  .tender-card:hover::before { background: var(--accent2); }
+  .tender-portal { font-family: var(--ff-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+  .portal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+  .tender-title { font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; line-height: 1.3; }
+  .tender-org { font-size: 0.82rem; color: var(--accent2); margin-bottom: 0.6rem; font-weight: 500; }
+  .tender-location { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .tender-location span { display: flex; align-items: center; gap: 0.25rem; }
+  .tender-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 1px; }
+  .meta-key { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .meta-val { font-family: var(--ff-mono); font-size: 0.78rem; color: var(--ink); }
+  .meta-val.closing { color: var(--accent); }
+  .meta-val.value { color: var(--gold); font-weight: 500; }
+  .tender-right { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; min-width: 80px; }
+  .days-badge { display: flex; flex-direction: column; align-items: center; background: var(--cream); border: 1px solid var(--border); border-radius: var(--r); padding: 0.5rem 0.75rem; min-width: 70px; text-align: center; }
+  .days-badge.urgent { background: #fff5f4; border-color: var(--accent); }
+  .days-badge.expired { background: #f5f5f5; border-color: #ccc; opacity: 0.7; }
+  .days-num { font-family: var(--ff-head); font-size: 1.5rem; font-weight: 900; line-height: 1; color: var(--ink); }
+  .days-badge.urgent .days-num { color: var(--accent); }
+  .days-label { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .btn-view { display: block; width: 100%; padding: 0.45rem 0.6rem; background: var(--accent2); color: white; border: none; border-radius: var(--r); font-size: 0.8rem; font-weight: 500; cursor: pointer; text-align: center; font-family: var(--ff-body); transition: background 0.2s; }
+  .btn-view:hover { background: #154360; }
 
-  .pill:hover, .pill.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: #fff5f4;
-  }
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--card-bg); border-radius: var(--r); max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+  .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; position: sticky; top: 0; background: var(--card-bg); z-index: 1; }
+  .modal-title { font-family: var(--ff-head); font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); flex-shrink: 0; padding: 0; line-height: 1; }
+  .modal-close:hover { color: var(--ink); }
+  .modal-body { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .modal-section-title { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); margin-bottom: 0.5rem; }
+  .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+  .modal-field { display: flex; flex-direction: column; gap: 2px; }
+  .modal-field-key { font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .modal-field-val { font-size: 0.88rem; color: var(--ink); font-family: var(--ff-mono); }
+  .modal-field-val.highlight { color: var(--accent); font-weight: 500; }
+  .modal-field-val.money { color: var(--gold); font-weight: 500; }
+  .modal-desc { font-size: 0.88rem; line-height: 1.6; color: var(--ink); background: var(--cream); padding: 0.75rem; border-radius: var(--r); }
+  .tender-id-row { display: flex; align-items: center; gap: 0.5rem; background: var(--cream); padding: 0.5rem 0.75rem; border-radius: var(--r); font-family: var(--ff-mono); font-size: 0.82rem; }
+  .tender-id-row span { flex: 1; word-break: break-all; color: var(--accent2); }
+  .copy-btn { background: none; border: 1px solid var(--border); border-radius: var(--r); padding: 0.2rem 0.5rem; font-size: 0.75rem; cursor: pointer; color: var(--muted); white-space: nowrap; }
+  .copy-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .portal-link { display: inline-block; margin-top: 0.25rem; font-size: 0.8rem; color: var(--accent2); text-decoration: none; }
+  .portal-link:hover { text-decoration: underline; }
 
-  /* ── LAYOUT ── */
-  .layout {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
+  /* ERROR / EMPTY */
+  .error-banner { display: none; background: #fff5f4; border: 1px solid #f5c6c2; border-radius: var(--r); padding: 0.75rem 1rem; color: var(--accent); font-size: 0.9rem; }
+  .empty-state { text-align: center; padding: 4rem 2rem; color: var(--muted); }
+  .empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .empty-title { font-family: var(--ff-head); font-size: 1.2rem; color: var(--ink); margin-bottom: 0.5rem; }
+  .skeleton { height: 110px; background: linear-gradient(90deg, var(--cream) 25%, var(--border) 50%, var(--cream) 75%); background-size: 200%; animation: shimmer 1.4s infinite; border-radius: var(--r); margin-bottom: 0.75rem; }
+  @keyframes shimmer { 0%{background-position:200%} 100%{background-position:-200%} }
 
-  /* ── RESULTS HEADER ── */
-  .results-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--ink);
-  }
+  /* PAGINATION */
+  .pagination { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+  .page-btn { padding: 0.4rem 0.75rem; border: 1.5px solid var(--border); background: white; border-radius: var(--r); font-size: 0.82rem; cursor: pointer; font-family: var(--ff-body); transition: all 0.15s; }
+  .page-btn:hover:not(:disabled) { border-color: var(--accent2); color: var(--accent2); }
+  .page-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .results-title {
-    font-family: var(--ff-head);
-    font-size: 1.3rem;
-    font-weight: 700;
-  }
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 2rem; }
 
-  .results-count {
-    font-family: var(--ff-mono);
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── TENDER CARD ── */
-  .tender-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    padding: 1.25rem 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
-    transition: box-shadow 0.2s, border-color 0.2s;
-    position: relative;
-  }
-
-  .tender-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--accent2);
-    border-radius: var(--r) 0 0 var(--r);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .tender-card:hover {
-    box-shadow: var(--shadow);
-    border-color: #b8b3a8;
-  }
-
-  .tender-card:hover::before { opacity: 1; }
-
-  .tender-left { min-width: 0; }
-
-  .tender-portal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--ff-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-
-  .portal-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent2);
-    flex-shrink: 0;
-  }
-
-  .tender-title {
-    font-family: var(--ff-body);
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.45;
-    margin-bottom: 0.6rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .tender-org {
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .tender-org::before {
-    content: '🏛';
-    font-size: 0.75rem;
-  }
-
-  .tender-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .meta-key {
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .meta-val {
-    font-family: var(--ff-mono);
-    font-size: 0.78rem;
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .meta-val.closing { color: var(--accent); font-weight: 600; }
-  .meta-val.value   { color: var(--gold); }
-
-  /* ── RIGHT SIDE OF CARD ── */
-  .tender-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-width: 130px;
-  }
-
-  .days-badge {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: var(--r);
-    padding: 0.5rem 0.75rem;
-    min-width: 70px;
-    text-align: center;
-  }
-
-  .days-num {
-    font-family: var(--ff-head);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .days-label {
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .days-badge.urgent { background: var(--accent); }
-  .days-badge.urgent .days-label { color: rgba(255,255,255,0.7); }
-  .days-badge.expired { background: #888; }
-
-  .btn-view {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
-    background: transparent;
-    border: 1.5px solid var(--ink);
-    border-radius: var(--r);
-    font-family: var(--ff-body);
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--ink);
-    text-decoration: none;
-    transition: all 0.2s;
-    cursor: pointer;
-  }
-
-  .btn-view:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  /* ── LOADING / EMPTY ── */
-  .skeleton {
-    background: linear-gradient(90deg, #ede8db 25%, #e4dfd3 50%, #ede8db 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    border-radius: var(--r);
-    height: 140px;
-    margin-bottom: 1rem;
-  }
-
-  @keyframes shimmer {
-    0%   { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: var(--muted);
-  }
-
-  .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
-
-  .empty-title {
-    font-family: var(--ff-head);
-    font-size: 1.4rem;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-  }
-
-  /* ── PAGINATION ── */
-  .pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 2rem 0;
-  }
-
-  .page-btn {
-    padding: 0.5rem 0.85rem;
-    border: 1.5px solid var(--border);
-    background: white;
-    border-radius: var(--r);
-    font-family: var(--ff-mono);
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: var(--ink);
-  }
-
-  .page-btn:hover:not(:disabled) {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .page-btn.active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-
-  .page-btn:disabled { opacity: 0.35; cursor: default; }
-
-  /* ── ERROR BANNER ── */
-  .error-banner {
-    background: #fff5f4;
-    border: 1px solid #f1948a;
-    border-radius: var(--r);
-    padding: 1rem 1.5rem;
-    color: var(--accent);
-    font-size: 0.875rem;
-    display: none;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--ink);
-    color: var(--muted);
-    text-align: center;
-    padding: 1.5rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    margin-top: 3rem;
-    border-top: 3px solid var(--accent);
-  }
-
-  footer span { color: var(--paper); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 700px) {
-    .masthead-stats { display: none; }
+  @media(max-width:640px) {
+    .masthead-inner { flex-direction: column; align-items: flex-start; }
+    .masthead-stats { gap: 1rem; }
     .search-row { grid-template-columns: 1fr; }
     .tender-card { grid-template-columns: 1fr; }
-    .tender-right { flex-direction: row; align-items: center; min-width: auto; }
-    .layout { padding: 1rem; }
+    .tender-right { flex-direction: row; justify-content: space-between; }
+    .dropdown-panel { width: 100%; }
   }
 </style>
 </head>
@@ -557,7 +184,7 @@
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
-        <div class="stat-num" id="stat-portals">16</div>
+        <div class="stat-num" id="stat-portals">—</div>
         <div class="stat-label">Portals Covered</div>
       </div>
       <div class="stat-divider"></div>
@@ -568,7 +195,6 @@
     </div>
   </div>
 </header>
-
 <div class="dateline" id="dateline"></div>
 
 <!-- SEARCH -->
@@ -577,12 +203,13 @@
     <div class="search-row">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="q" placeholder="Search tenders — e.g. civil construction Delhi, road repair, IT services...">
+        <input type="text" id="q" placeholder="Search tenders — e.g. civil construction Delhi, road repair, water supply...">
       </div>
-      <button class="btn-search" onclick="search(1)">Search</button>
+      <button class="btn-search" onclick="doSearch(1)">Search</button>
     </div>
 
     <div class="filter-row">
+      <!-- Organisation -->
       <div>
         <div class="filter-label">Organisation</div>
         <div class="search-box">
@@ -590,16 +217,72 @@
           <input type="text" id="org" placeholder="e.g. DDA, NTPC, Railways...">
         </div>
       </div>
+
+      <!-- Source Portal -->
       <div>
         <div class="filter-label">Source Portal</div>
         <select id="portal">
           <option value="">All Portals</option>
         </select>
       </div>
+
+      <!-- Location (State + District) -->
       <div>
-        <div class="filter-label">Quick Filters</div>
+        <div class="filter-label">Location</div>
+        <div class="filter-dropdown" id="loc-dropdown">
+          <button class="filter-btn" id="loc-btn" onclick="toggleDropdown('loc')">
+            <span id="loc-btn-text">All Locations</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="dropdown-panel" id="loc-panel">
+            <div class="dropdown-search">
+              <input type="text" id="loc-search" placeholder="Search state or district..." oninput="filterLocList()">
+            </div>
+            <div class="dropdown-list" id="loc-list"></div>
+            <div class="dropdown-footer">
+              <span class="selected-count" id="loc-count">0 selected</span>
+              <button onclick="clearDropdown('loc')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <div class="filter-label">Category</div>
+        <div class="filter-dropdown" id="cat-dropdown">
+          <button class="filter-btn" id="cat-btn" onclick="toggleDropdown('cat')">
+            <span id="cat-btn-text">All Categories</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="dropdown-panel" id="cat-panel">
+            <div class="dropdown-search">
+              <input type="text" id="cat-search" placeholder="Search category..." oninput="filterCatList()">
+            </div>
+            <div class="dropdown-list" id="cat-list"></div>
+            <div class="dropdown-footer">
+              <span class="selected-count" id="cat-count">0 selected</span>
+              <button onclick="clearDropdown('cat')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Published Date -->
+      <div>
+        <div class="filter-label">Published Date</div>
+        <div class="date-range">
+          <input type="date" id="pub-from" onchange="doSearch(1)">
+          <span>to</span>
+          <input type="date" id="pub-to" onchange="doSearch(1)">
+        </div>
+      </div>
+
+      <!-- Quick Filters -->
+      <div>
+        <div class="filter-label">Quick</div>
         <div class="quick-filters">
-          <button class="pill" onclick="setWeekFilter(this)">Closing This Week</button>
+          <button class="pill" id="pill-week" onclick="toggleWeekFilter(this)">Closing This Week</button>
           <button class="pill" onclick="clearAll()">Clear All</button>
         </div>
       </div>
@@ -609,49 +292,80 @@
 
 <!-- MAIN -->
 <main class="layout">
-  <div class="error-banner" id="error-banner">
-    ⚠️ Could not connect to the API. Please try again.
-  </div>
-
+  <div class="error-banner" id="error-banner">⚠️ Could not connect to the API. Please try again.</div>
   <div class="results-header">
     <div class="results-title" id="results-title">Latest Tenders</div>
     <div class="results-count" id="results-count">Loading...</div>
   </div>
-
   <div id="results-list"></div>
   <div id="pagination" class="pagination"></div>
 </main>
 
+<!-- TENDER DETAIL MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Tender Details</div>
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
 <footer>
-  <span>TenderWatch India</span> · Data sourced from official government procurement portals ·
-  Updated daily · Not affiliated with any government body
+  <span>TenderWatch India</span> · Data sourced from official government procurement portals · Updated daily · Not affiliated with any government body
 </footer>
 
 <script>
-// ── CONFIG ── Replace this with your actual Render URL after deploying
 const API = 'https://tenderwatch-api.onrender.com';
+
+// Portal display name mapping
+const PORTAL_LABELS = {
+  'eTenders (etenders.gov.in)': 'etenders',
+  'CPPP (eprocure.gov.in)': 'eprocure',
+  'Coal India eProcurement': 'Coal India',
+  'IOCL eProcurement': 'IOCL',
+  'Daman & Diu eProcurement': 'Daman & Diu',
+  'Dadra & NH eProcurement': 'Dadra & NH',
+  'TenderWizard (MECON)': 'TenderWizard',
+};
+
+// Portal homepage URLs for reference
+const PORTAL_URLS = {
+  'eTenders (etenders.gov.in)': 'https://etenders.gov.in',
+  'CPPP (eprocure.gov.in)': 'https://eprocure.gov.in/eprocure/app',
+  'Coal India eProcurement': 'https://coalindiatenders.nic.in',
+  'IOCL eProcurement': 'https://iocletenders.nic.in',
+  'Daman & Diu eProcurement': 'https://ddtenders.gov.in',
+  'Dadra & NH eProcurement': 'https://dnhtenders.gov.in',
+  'TenderWizard (MECON)': 'https://www.tenderwizard.in',
+};
 
 let currentPage = 1;
 let closingThisWeek = false;
+let selectedDistricts = new Set();
+let selectedCategories = new Set();
+let allLocData = {};      // state -> [{district, count}]
+let allCatData = [];      // [{product_category, count}]
 
-// ── DATELINE ──
+// DATELINE
 document.getElementById('dateline').textContent =
   new Date().toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'}).toUpperCase();
 
-// ── LOAD STATS ──
+// STATS
 async function loadStats() {
   try {
     const r = await fetch(`${API}/stats`);
     const d = await r.json();
-    document.getElementById('stat-total').textContent = d.total_tenders.toLocaleString('en-IN');
+    document.getElementById('stat-total').textContent = Number(d.total_tenders).toLocaleString('en-IN');
     document.getElementById('stat-portals').textContent = d.portals_covered;
     const dt = new Date(d.last_updated);
     document.getElementById('stat-updated').textContent =
       dt.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
-  } catch(e) { console.error('Stats load failed', e); }
+  } catch(e) {}
 }
 
-// ── LOAD PORTALS FOR FILTER ──
+// PORTALS
 async function loadPortals() {
   try {
     const r = await fetch(`${API}/portals`);
@@ -660,26 +374,160 @@ async function loadPortals() {
     portals.forEach(p => {
       const opt = document.createElement('option');
       opt.value = p.source_portal;
-      opt.textContent = `${p.source_portal} (${p.count.toLocaleString('en-IN')})`;
+      const label = PORTAL_LABELS[p.source_portal] || p.source_portal;
+      opt.textContent = `${label} (${Number(p.count).toLocaleString('en-IN')})`;
       sel.appendChild(opt);
     });
-  } catch(e) { console.error('Portals load failed', e); }
+  } catch(e) {}
 }
 
-// ── SEARCH ──
-async function search(page = 1) {
+// LOCATION DROPDOWN
+async function loadLocations() {
+  try {
+    const r = await fetch(`${API}/districts`);
+    allLocData = await r.json();
+    renderLocList();
+  } catch(e) {}
+}
+
+function renderLocList(filter='') {
+  const list = document.getElementById('loc-list');
+  let html = '';
+  const fl = filter.toLowerCase();
+  for (const [state, districts] of Object.entries(allLocData).sort()) {
+    const matchedDistricts = districts.filter(d =>
+      !fl || state.toLowerCase().includes(fl) || d.district.toLowerCase().includes(fl)
+    );
+    if (!matchedDistricts.length) continue;
+    html += `<div class="dropdown-group-label">${escHtml(state)}</div>`;
+    matchedDistricts.forEach(d => {
+      const key = `${state}|${d.district}`;
+      const checked = selectedDistricts.has(key) ? 'checked' : '';
+      html += `<div class="dropdown-item">
+        <input type="checkbox" id="d_${escHtml(key)}" ${checked} onchange="toggleDistrict('${escHtml(key)}')">
+        <label for="d_${escHtml(key)}">${escHtml(d.district)}</label>
+        <span class="item-count">${Number(d.count).toLocaleString('en-IN')}</span>
+      </div>`;
+    });
+  }
+  list.innerHTML = html || '<div style="padding:1rem;color:var(--muted);font-size:0.85rem">No results</div>';
+  updateLocBtn();
+}
+
+function filterLocList() {
+  renderLocList(document.getElementById('loc-search').value);
+}
+
+function toggleDistrict(key) {
+  if (selectedDistricts.has(key)) selectedDistricts.delete(key);
+  else selectedDistricts.add(key);
+  updateLocBtn();
+  doSearch(1);
+}
+
+function updateLocBtn() {
+  const n = selectedDistricts.size;
+  document.getElementById('loc-btn-text').textContent = n ? `${n} district${n>1?'s':''} selected` : 'All Locations';
+  document.getElementById('loc-count').textContent = `${n} selected`;
+}
+
+// CATEGORY DROPDOWN
+async function loadCategories() {
+  try {
+    const r = await fetch(`${API}/categories`);
+    allCatData = await r.json();
+    renderCatList();
+  } catch(e) {}
+}
+
+function renderCatList(filter='') {
+  const list = document.getElementById('cat-list');
+  const fl = filter.toLowerCase();
+  const items = fl ? allCatData.filter(c => c.product_category.toLowerCase().includes(fl)) : allCatData;
+  list.innerHTML = items.map(c => {
+    const checked = selectedCategories.has(c.product_category) ? 'checked' : '';
+    return `<div class="dropdown-item">
+      <input type="checkbox" id="c_${escHtml(c.product_category)}" ${checked} onchange="toggleCategory('${escHtml(c.product_category)}')">
+      <label for="c_${escHtml(c.product_category)}">${escHtml(c.product_category)}</label>
+      <span class="item-count">${Number(c.count).toLocaleString('en-IN')}</span>
+    </div>`;
+  }).join('') || '<div style="padding:1rem;color:var(--muted);font-size:0.85rem">No results</div>';
+  updateCatBtn();
+}
+
+function filterCatList() {
+  renderCatList(document.getElementById('cat-search').value);
+}
+
+function toggleCategory(cat) {
+  if (selectedCategories.has(cat)) selectedCategories.delete(cat);
+  else selectedCategories.add(cat);
+  updateCatBtn();
+  doSearch(1);
+}
+
+function updateCatBtn() {
+  const n = selectedCategories.size;
+  document.getElementById('cat-btn-text').textContent = n ? `${n} categor${n>1?'ies':'y'} selected` : 'All Categories';
+  document.getElementById('cat-count').textContent = `${n} selected`;
+}
+
+// DROPDOWN TOGGLE
+function toggleDropdown(which) {
+  const panel = document.getElementById(`${which}-panel`);
+  const btn   = document.getElementById(`${which}-btn`);
+  const isOpen = panel.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.dropdown-panel').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+function clearDropdown(which) {
+  if (which === 'loc') { selectedDistricts.clear(); renderLocList(document.getElementById('loc-search').value); }
+  if (which === 'cat') { selectedCategories.clear(); renderCatList(document.getElementById('cat-search').value); }
+  doSearch(1);
+}
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', e => {
+  if (!e.target.closest('.filter-dropdown')) {
+    document.querySelectorAll('.dropdown-panel').forEach(p => p.classList.remove('open'));
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('open'));
+  }
+});
+
+// SEARCH
+async function doSearch(page = 1) {
   currentPage = page;
   const q    = document.getElementById('q').value.trim();
   const org  = document.getElementById('org').value.trim();
   const port = document.getElementById('portal').value;
+  const pubFrom = document.getElementById('pub-from').value;
+  const pubTo   = document.getElementById('pub-to').value;
 
   const params = new URLSearchParams({ page, limit: 20 });
-  if (q)    params.set('q', q);
-  if (org)  params.set('organisation', org);
-  if (port) params.set('portal', port);
-  if (closingThisWeek) params.set('closing_this_week', 'true');
+  if (q)       params.set('q', q);
+  if (org)     params.set('organisation', org);
+  if (port)    params.set('portal', port);
+  if (pubFrom) params.set('published_from', pubFrom);
+  if (pubTo)   params.set('published_to', pubTo);
 
-  // Show skeletons
+  // Districts → extract just district names for API
+  if (selectedDistricts.size) {
+    const districtNames = [...selectedDistricts].map(k => k.split('|')[1]);
+    params.set('districts', districtNames.join(','));
+    // Also send states for narrowing
+    const stateNames = [...new Set([...selectedDistricts].map(k => k.split('|')[0]))];
+    params.set('states', stateNames.join(','));
+  }
+
+  if (selectedCategories.size)
+    params.set('categories', [...selectedCategories].join(','));
+
   const list = document.getElementById('results-list');
   list.innerHTML = Array(5).fill('<div class="skeleton"></div>').join('');
   document.getElementById('results-count').textContent = 'Searching...';
@@ -697,50 +545,65 @@ async function search(page = 1) {
   }
 }
 
-// ── RENDER ──
+// RENDER RESULTS
 function renderResults(data) {
   const list = document.getElementById('results-list');
   document.getElementById('results-count').textContent =
-    `${data.total.toLocaleString('en-IN')} tenders found · Page ${data.page} of ${data.pages}`;
+    `${Number(data.total).toLocaleString('en-IN')} tenders found · Page ${data.page} of ${data.pages}`;
   document.getElementById('results-title').textContent =
     data.total > 0 ? 'Search Results' : 'No Results';
 
   if (!data.results.length) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-icon">📋</div>
-        <div class="empty-title">No tenders found</div>
-        <p>Try different keywords or remove some filters.</p>
-      </div>`;
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">No tenders found</div>
+      <p>Try different keywords or remove some filters.</p>
+    </div>`;
     document.getElementById('pagination').innerHTML = '';
     return;
   }
-
   list.innerHTML = data.results.map(t => tenderCard(t)).join('');
   renderPagination(data.page, data.pages);
 }
 
+// TENDER CARD
 function tenderCard(t) {
   const days = daysUntil(t.closing_date);
   const badgeClass = days === null ? '' : days <= 3 ? 'urgent' : days < 0 ? 'expired' : '';
-  const badgeNum  = days === null ? '?' : Math.abs(days);
-  const badgeText = days === null ? 'days left' : days < 0 ? 'expired' : 'days left';
+  const badgeNum   = days === null ? '?' : Math.abs(days);
+  const badgeText  = days === null ? 'days left' : days < 0 ? 'expired' : 'days left';
 
-  const val = t.tender_value && t.tender_value !== 'NA' && t.tender_value !== '0.00'
+  const val = t.tender_value && t.tender_value !== 'NA' && t.tender_value !== '0' && t.tender_value !== '0.00'
     ? `₹${t.tender_value}` : '—';
 
-  // Clean up title — remove brackets/ref numbers
+  // Clean title — remove bracketed ref numbers
   const titleClean = (t.title || '').replace(/\[.*?\]/g, '').trim() || t.title || '—';
 
-  return `
-  <div class="tender-card">
+  // Portal label (short name)
+  const portalLabel = PORTAL_LABELS[t.source_portal] || t.source_portal;
+
+  // Organisation — show only last part of chain (after last " > ")
+  const orgParts = (t.organisation || '').split(' > ');
+  const orgDisplay = orgParts[orgParts.length - 1].trim() || t.organisation || '—';
+
+  // Location — show mapped district + state only on card
+  let locationHtml = '';
+  if (t.district && t.state) {
+    locationHtml = `<div class="tender-location">
+      <span>📍 ${escHtml(t.district)}, ${escHtml(t.state)}</span>
+    </div>`;
+  } else if (t.district) {
+    locationHtml = `<div class="tender-location"><span>📍 ${escHtml(t.district)}</span></div>`;
+  } else if (t.state) {
+    locationHtml = `<div class="tender-location"><span>📍 ${escHtml(t.state)}</span></div>`;
+  }
+
+  return `<div class="tender-card">
     <div class="tender-left">
-      <div class="tender-portal">
-        <span class="portal-dot"></span>
-        ${escHtml(t.source_portal)}
-      </div>
+      <div class="tender-portal"><span class="portal-dot"></span>${escHtml(portalLabel)}</div>
       <div class="tender-title" title="${escHtml(t.title || '')}">${escHtml(titleClean)}</div>
-      <div class="tender-org">${escHtml(t.organisation || '—')}</div>
+      <div class="tender-org">${escHtml(orgDisplay)}</div>
+      ${locationHtml}
       <div class="tender-meta">
         <div class="meta-item">
           <div class="meta-key">Published</div>
@@ -751,13 +614,13 @@ function tenderCard(t) {
           <div class="meta-val closing">${escHtml(t.closing_date || '—')}</div>
         </div>
         <div class="meta-item">
-          <div class="meta-key">Opening</div>
-          <div class="meta-val">${escHtml(t.opening_date || '—')}</div>
-        </div>
-        <div class="meta-item">
           <div class="meta-key">Value</div>
           <div class="meta-val value">${escHtml(val)}</div>
         </div>
+        ${t.product_category ? `<div class="meta-item">
+          <div class="meta-key">Category</div>
+          <div class="meta-val">${escHtml(t.product_category)}</div>
+        </div>` : ''}
       </div>
     </div>
     <div class="tender-right">
@@ -765,71 +628,186 @@ function tenderCard(t) {
         <div class="days-num">${badgeNum}</div>
         <div class="days-label">${badgeText}</div>
       </div>
-      ${t.detail_url ? `<a class="btn-view" href="${escHtml(t.detail_url)}" target="_blank" rel="noopener">View ↗</a>` : ''}
+      <button class="btn-view" onclick="openModal(${JSON.stringify(JSON.stringify(t))})">View</button>
     </div>
   </div>`;
 }
 
+// MODAL — show full scraped information
+function openModal(tJson) {
+  const t = JSON.parse(tJson);
+  const portalLabel = PORTAL_LABELS[t.source_portal] || t.source_portal;
+  const portalUrl   = PORTAL_URLS[t.source_portal] || '#';
+
+  const orgParts = (t.organisation || '').split(' > ');
+  const orgDisplay = orgParts[orgParts.length - 1].trim() || t.organisation || '—';
+
+  const titleClean = (t.title || '').replace(/\[.*?\]/g, '').trim() || t.title || '—';
+
+  document.getElementById('modal-title').textContent = titleClean;
+
+  // Build modal body
+  let html = '';
+
+  // Tender ID + copy
+  if (t.tender_id) {
+    html += `<div>
+      <div class="modal-section-title">Tender ID</div>
+      <div class="tender-id-row">
+        <span>${escHtml(t.tender_id)}</span>
+        <button class="copy-btn" onclick="copyText('${escHtml(t.tender_id)}', this)">Copy</button>
+      </div>
+      <a class="portal-link" href="${escHtml(portalUrl)}" target="_blank" rel="noopener">
+        Open ${escHtml(portalLabel)} portal ↗
+      </a>
+    </div>`;
+  }
+
+  // Basic info
+  html += `<div>
+    <div class="modal-section-title">Basic Details</div>
+    <div class="modal-grid">
+      <div class="modal-field"><div class="modal-field-key">Portal</div><div class="modal-field-val">${escHtml(portalLabel)}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Organisation</div><div class="modal-field-val">${escHtml(orgDisplay)}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Category</div><div class="modal-field-val">${escHtml(t.product_category || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Tender Value</div><div class="modal-field-val money">${t.tender_value && t.tender_value !== 'NA' && t.tender_value !== '0' ? '₹' + escHtml(t.tender_value) : '—'}</div></div>
+      <div class="modal-field"><div class="modal-field-key">EMD Amount</div><div class="modal-field-val money">${t.emd_amount ? '₹' + escHtml(t.emd_amount) : '—'}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Tender Fee</div><div class="modal-field-val">${t.tender_fee ? '₹' + escHtml(t.tender_fee) : '—'}</div></div>
+    </div>
+  </div>`;
+
+  // Dates
+  html += `<div>
+    <div class="modal-section-title">Critical Dates</div>
+    <div class="modal-grid">
+      <div class="modal-field"><div class="modal-field-key">Published</div><div class="modal-field-val">${escHtml(t.published_date || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Bid Closing</div><div class="modal-field-val highlight">${escHtml(t.closing_date || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Bid Opening</div><div class="modal-field-val">${escHtml(t.opening_date || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Period of Work</div><div class="modal-field-val">${escHtml(t.period_of_work || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Bid Validity</div><div class="modal-field-val">${escHtml(t.bid_validity || '—')}</div></div>
+    </div>
+  </div>`;
+
+  // Location — show BOTH scraped and mapped
+  html += `<div>
+    <div class="modal-section-title">Location</div>
+    <div class="modal-grid">
+      <div class="modal-field"><div class="modal-field-key">Portal Location</div><div class="modal-field-val">${escHtml(t.location || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">District (Mapped)</div><div class="modal-field-val">${escHtml(t.district || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">State (Mapped)</div><div class="modal-field-val">${escHtml(t.state || '—')}</div></div>
+    </div>
+  </div>`;
+
+  // Work description
+  if (t.work_description && t.work_description !== t.title) {
+    html += `<div>
+      <div class="modal-section-title">Work Description</div>
+      <div class="modal-desc">${escHtml(t.work_description)}</div>
+    </div>`;
+  }
+
+  // Inviting authority
+  if (t.inviting_authority || t.inviting_address) {
+    html += `<div>
+      <div class="modal-section-title">Tender Inviting Authority</div>
+      <div class="modal-grid">
+        <div class="modal-field"><div class="modal-field-key">Name</div><div class="modal-field-val">${escHtml(t.inviting_authority || '—')}</div></div>
+      </div>
+      ${t.inviting_address ? `<div class="modal-desc" style="margin-top:0.5rem">${escHtml(t.inviting_address)}</div>` : ''}
+    </div>`;
+  }
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+// HELPERS
 function daysUntil(dateStr) {
   if (!dateStr || dateStr === 'NA') return null;
-  // Parse "14-May-2026 03:00 PM"
   try {
+    // Parse "14-May-2026 03:00 PM"
+    const parts = dateStr.split(' ');
+    if (parts.length >= 3) {
+      const d = new Date(`${parts[0]} ${parts[1]} ${parts[2]}`);
+      if (!isNaN(d)) return Math.round((d - Date.now()) / 86400000);
+    }
     const d = new Date(dateStr);
-    if (isNaN(d)) return null;
-    const diff = Math.round((d - Date.now()) / 86400000);
-    return diff;
+    if (!isNaN(d)) return Math.round((d - Date.now()) / 86400000);
+    return null;
   } catch { return null; }
 }
 
 function escHtml(s) {
-  return String(s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
+  return String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ── PAGINATION ──
+// PAGINATION
 function renderPagination(page, pages) {
   if (pages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
   const pag = document.getElementById('pagination');
-  let html = `<button class="page-btn" onclick="search(${page-1})" ${page===1?'disabled':''}>← Prev</button>`;
-
-  const start = Math.max(1, page - 2);
-  const end   = Math.min(pages, page + 2);
-  if (start > 1) html += `<button class="page-btn" onclick="search(1)">1</button>${start>2?'<span>…</span>':''}`;
-  for (let i = start; i <= end; i++) {
-    html += `<button class="page-btn${i===page?' active':''}" onclick="search(${i})">${i}</button>`;
-  }
-  if (end < pages) html += `${end<pages-1?'<span>…</span>':''}<button class="page-btn" onclick="search(${pages})">${pages}</button>`;
-  html += `<button class="page-btn" onclick="search(${page+1})" ${page===pages?'disabled':''}>Next →</button>`;
+  let html = `<button class="page-btn" onclick="doSearch(${page-1})" ${page===1?'disabled':''}>← Prev</button>`;
+  const start = Math.max(1, page-2), end = Math.min(pages, page+2);
+  if (start > 1) html += `<button class="page-btn" onclick="doSearch(1)">1</button>${start>2?'<span>…</span>':''}`;
+  for (let i=start; i<=end; i++)
+    html += `<button class="page-btn${i===page?' active':''}" onclick="doSearch(${i})">${i}</button>`;
+  if (end < pages) html += `${end<pages-1?'<span>…</span>':''}<button class="page-btn" onclick="doSearch(${pages})">${pages}</button>`;
+  html += `<button class="page-btn" onclick="doSearch(${page+1})" ${page===pages?'disabled':''}>Next →</button>`;
   pag.innerHTML = html;
 }
 
-// ── QUICK FILTERS ──
-function setWeekFilter(btn) {
+// QUICK FILTERS
+function toggleWeekFilter(btn) {
   closingThisWeek = !closingThisWeek;
   btn.classList.toggle('active', closingThisWeek);
-  search(1);
+  doSearch(1);
 }
 
 function clearAll() {
   document.getElementById('q').value = '';
   document.getElementById('org').value = '';
   document.getElementById('portal').value = '';
+  document.getElementById('pub-from').value = '';
+  document.getElementById('pub-to').value = '';
   closingThisWeek = false;
+  selectedDistricts.clear();
+  selectedCategories.clear();
+  renderLocList(); renderCatList();
   document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-  search(1);
+  doSearch(1);
 }
 
-// ── KEYBOARD ──
-document.getElementById('q').addEventListener('keydown', e => { if(e.key==='Enter') search(1); });
-document.getElementById('org').addEventListener('keydown', e => { if(e.key==='Enter') search(1); });
+// KEYBOARD
+document.getElementById('q').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(1); });
+document.getElementById('org').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(1); });
+document.getElementById('portal').addEventListener('change', () => doSearch(1));
 
-// ── INIT ──
+// INIT
 loadStats();
 loadPortals();
-search(1);
+loadLocations();
+loadCategories();
+doSearch(1);
 </script>
 </body>
 </html>
+HTMLEOF
+echo "Done"
