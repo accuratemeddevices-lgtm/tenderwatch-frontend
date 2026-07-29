@@ -286,6 +286,18 @@
         </div>
       </div>
     </div>
+
+    <!-- Archive toggle row -->
+    <div style="display:flex;align-items:center;gap:1rem;padding-top:0.5rem;border-top:1px solid var(--border)">
+      <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--muted)">
+        <input type="checkbox" id="show-archived" onchange="toggleArchive(this)"
+          style="width:16px;height:16px;cursor:pointer;accent-color:var(--accent2)">
+        Show archived tenders only
+      </label>
+      <span id="archive-note" style="font-size:0.78rem;color:var(--muted);display:none">
+        — Searching closed/expired tenders
+      </span>
+    </div>
   </div>
 </section>
 
@@ -394,9 +406,9 @@ function renderLocList(filter='') {
   let html = '';
   const fl = filter.toLowerCase();
   for (const [state, districts] of Object.entries(allLocData).sort()) {
-    const matchedDistricts = districts.filter(d =>
-      !fl || state.toLowerCase().includes(fl) || d.district.toLowerCase().includes(fl)
-    );
+    const matchedDistricts = districts
+      .filter(d => !fl || state.toLowerCase().includes(fl) || d.district.toLowerCase().includes(fl))
+      .slice().sort((a,b) => a.district.localeCompare(b.district));
     if (!matchedDistricts.length) continue;
     html += `<div class="dropdown-group-label">${escHtml(state)}</div>`;
     matchedDistricts.forEach(d => {
@@ -442,7 +454,8 @@ async function loadCategories() {
 function renderCatList(filter='') {
   const list = document.getElementById('cat-list');
   const fl = filter.toLowerCase();
-  const items = fl ? allCatData.filter(c => c.product_category.toLowerCase().includes(fl)) : allCatData;
+  const items = (fl ? allCatData.filter(c => c.product_category.toLowerCase().includes(fl)) : allCatData)
+    .slice().sort((a,b) => a.product_category.localeCompare(b.product_category));
   list.innerHTML = items.map(c => {
     const checked = selectedCategories.has(c.product_category) ? 'checked' : '';
     return `<div class="dropdown-item">
@@ -500,13 +513,20 @@ document.addEventListener('click', e => {
 });
 
 // SEARCH
+function toggleArchive(cb) {
+  const note = document.getElementById('archive-note');
+  note.style.display = cb.checked ? 'inline' : 'none';
+  doSearch(1);
+}
+
 async function doSearch(page = 1) {
   currentPage = page;
-  const q    = document.getElementById('q').value.trim();
-  const org  = document.getElementById('org').value.trim();
-  const port = document.getElementById('portal').value;
-  const pubFrom = document.getElementById('pub-from').value;
-  const pubTo   = document.getElementById('pub-to').value;
+  const q          = document.getElementById('q').value.trim();
+  const org        = document.getElementById('org').value.trim();
+  const port       = document.getElementById('portal').value;
+  const pubFrom    = document.getElementById('pub-from').value;
+  const pubTo      = document.getElementById('pub-to').value;
+  const showArchive = document.getElementById('show-archived').checked;
 
   const params = new URLSearchParams({ page, limit: 20 });
   if (q)       params.set('q', q);
@@ -514,6 +534,8 @@ async function doSearch(page = 1) {
   if (port)    params.set('portal', port);
   if (pubFrom) params.set('published_from', pubFrom);
   if (pubTo)   params.set('published_to', pubTo);
+  // When archive mode on: search closed only. Default: active only.
+  params.set('status', showArchive ? 'closed' : 'active');
 
   // Districts → extract just district names for API
   if (selectedDistricts.size) {
@@ -692,8 +714,10 @@ function openModal(encodedData) {
     <div class="modal-section-title">Location</div>
     <div class="modal-grid">
       <div class="modal-field"><div class="modal-field-key">Portal Location</div><div class="modal-field-val">${escHtml(t.location || '—')}</div></div>
+      <div class="modal-field"><div class="modal-field-key">Pincode</div><div class="modal-field-val">${escHtml(t.pincode || '—')}</div></div>
       <div class="modal-field"><div class="modal-field-key">District (Mapped)</div><div class="modal-field-val">${escHtml(t.district || '—')}</div></div>
       <div class="modal-field"><div class="modal-field-key">State (Mapped)</div><div class="modal-field-val">${escHtml(t.state || '—')}</div></div>
+3e. Add pincode to API response
     </div>
   </div>`;
 
