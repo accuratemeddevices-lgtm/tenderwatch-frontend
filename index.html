@@ -627,14 +627,14 @@ function tenderCard(t) {
         <div class="days-num">${badgeNum}</div>
         <div class="days-label">${badgeText}</div>
       </div>
-      <button class="btn-view" onclick="openModal(${JSON.stringify(JSON.stringify(t))})">View</button>
+      <button class="btn-view" onclick="openModal('${encodeURIComponent(JSON.stringify(t))}')">View</button>
     </div>
   </div>`;
 }
 
 // MODAL — show full scraped information
-function openModal(tJson) {
-  const t = JSON.parse(tJson);
+function openModal(encodedData) {
+  const t = JSON.parse(decodeURIComponent(encodedData));
   const portalLabel = PORTAL_LABELS[t.source_portal] || t.source_portal;
   const portalUrl   = PORTAL_URLS[t.source_portal] || '#';
 
