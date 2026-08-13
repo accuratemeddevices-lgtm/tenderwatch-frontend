@@ -658,7 +658,7 @@ function tenderCard(t) {
 function openModal(encodedData) {
   const t = JSON.parse(decodeURIComponent(encodedData));
   const portalLabel = PORTAL_LABELS[t.source_portal] || t.source_portal;
-  const portalUrl   = PORTAL_URLS[t.source_portal] || '#';
+  const portalUrl   = t.source_url || '#';
 
   const orgParts = (t.organisation || '').split(' > ');
   const orgDisplay = orgParts[orgParts.length - 1].trim() || t.organisation || '—';
